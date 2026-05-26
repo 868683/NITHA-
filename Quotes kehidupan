@@ -1,0 +1,293 @@
+import { motion } from "framer-motion";
+
+export const metadata = {
+  title: "NITHA - Quotes Kehidupan Premium",
+  description:
+    "Website quotes kehidupan premium dengan katalog produk inspiratif dan desain modern.",
+};
+
+export default function QuotesLifeWebsite() {
+  const quotes = [
+    {
+      text: "Hidup adalah perjalanan untuk menjadi versi terbaik dari diri sendiri.",
+      author: "Anonymous",
+    },
+    {
+      text: "Kesabaran hari ini adalah kekuatan untuk masa depan.",
+      author: "Inspirasi Hidup",
+    },
+    {
+      text: "Jangan takut gagal, takutlah jika tidak pernah mencoba.",
+      author: "Motivasi Kehidupan",
+    },
+  ];
+
+  const products = [
+    {
+      name: "Buku Inspirasi Hidup",
+      price: "Rp 89.000",
+      image:
+        "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      name: "Poster Quotes Elegan",
+      price: "Rp 45.000",
+      image:
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      name: "Jurnal Kehidupan",
+      price: "Rp 65.000",
+      image:
+        "https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1200&auto=format&fit=crop",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#050816] text-white overflow-hidden relative">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(168,85,247,0.25),_transparent_40%)]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_rgba(236,72,153,0.25),_transparent_35%)]"></div>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden px-6 py-28 text-center">
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
+            transition={{ duration: 8, repeat: Infinity }}
+            className="absolute top-10 left-10 w-72 h-72 bg-pink-300 rounded-full blur-3xl opacity-30"
+          />
+
+          <motion.div
+            animate={{ y: [0, 40, 0], x: [0, -20, 0] }}
+            transition={{ duration: 10, repeat: Infinity }}
+            className="absolute bottom-0 right-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-30"
+          />
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="relative max-w-5xl mx-auto z-10"
+        >
+          <h1 className="text-6xl md:text-8xl font-black leading-tight mb-8 bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-2xl tracking-tight">
+            NITHA
+          </h1>
+
+          <p className="text-lg md:text-2xl text-gray-300 mb-10 leading-relaxed">
+            Startup inspirasi digital modern dengan pengalaman visual futuristik,
+            AI quotes, dan koleksi produk aesthetic premium.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            <button className="px-10 py-5 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold shadow-2xl hover:scale-105 transition-transform duration-300">
+              Launch Experience
+            </button>
+
+            <button className="px-10 py-5 rounded-full border border-white/20 bg-white/10 backdrop-blur-2xl text-white font-semibold hover:bg-white/20 transition-all duration-300 shadow-xl">
+              Explore Products
+            </button>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Quotes Section */}
+      <section className="px-6 py-24 max-w-7xl mx-auto relative z-10">
+        <div className="text-center mb-14">
+          <h2 className="text-5xl font-black mb-4">Kumpulan Quotes</h2>
+          <p className="text-gray-400 text-lg">
+            Kata-kata bijak untuk menemani perjalanan hidup Anda.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {quotes.map((quote, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: index * 0.2 }}
+              whileHover={{ scale: 1.05, rotate: 1 }}
+              className="bg-white/10 border border-white/10 backdrop-blur-2xl rounded-[32px] p-8 shadow-2xl transition-all duration-300"
+            >
+              <p className="text-xl italic leading-relaxed mb-6 text-gray-100">
+                “{quote.text}”
+              </p>
+
+              <h3 className="font-semibold text-pink-300">
+                — {quote.author}
+              </h3>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Product Catalog */}
+      <section className="px-6 py-24 relative overflow-hidden z-10">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14">
+            <h2 className="text-5xl font-black mb-4">Katalog Produk</h2>
+            <p className="text-gray-400 text-lg">
+              Produk pilihan untuk menemani inspirasi harian Anda.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-10">
+            {products.map((product, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                whileHover={{ y: -10 }}
+                className="bg-white/10 border border-white/10 backdrop-blur-2xl rounded-[32px] overflow-hidden shadow-2xl transition-transform duration-300"
+              >
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-64 w-full object-cover"
+                />
+
+                <div className="p-8">
+                  <h3 className="text-2xl font-bold mb-3 text-white">
+                    {product.name}
+                  </h3>
+
+                  <p className="text-cyan-300 font-bold text-xl mb-6">
+                    {product.price}
+                  </p>
+
+                  <button className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold hover:scale-[1.02] transition-all duration-300 shadow-xl">
+                    Beli Sekarang
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="px-6 py-24 relative z-10">
+        <div className="max-w-5xl mx-auto rounded-[40px] bg-gradient-to-r from-purple-600 to-pink-500 text-white p-14 shadow-2xl text-center relative overflow-hidden">
+          <motion.div
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{ duration: 6, repeat: Infinity }}
+            className="absolute -top-10 -right-10 w-40 h-40 bg-white/20 rounded-full blur-3xl"
+          />
+
+          <h2 className="text-4xl md:text-5xl font-black mb-6">
+            The Future of Inspiration
+          </h2>
+
+          <p className="text-lg md:text-xl opacity-90 mb-8 leading-relaxed">
+            Platform startup modern dengan AI-inspired design,
+            glassmorphism ultra premium, motion animation,
+            dan pengalaman digital kelas dunia.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            <button className="px-8 py-4 rounded-full bg-white text-purple-600 font-bold shadow-xl hover:scale-105 transition-transform duration-300">
+              Get Started
+            </button>
+
+            <button className="px-8 py-4 rounded-full border border-white/40 bg-white/10 backdrop-blur-lg font-semibold hover:bg-white/20 transition-all duration-300">
+              See Collection
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Tutorial Deploy */}
+      <section className="px-6 py-24 max-w-6xl mx-auto relative z-10">
+        <div className="bg-white/10 border border-white/10 backdrop-blur-2xl rounded-[40px] p-10 shadow-2xl">
+          <h2 className="text-4xl font-black mb-8 text-center">
+            Tutorial Upload ke Vercel
+          </h2>
+
+          <div className="space-y-8 text-gray-300 leading-relaxed">
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                1. Install Node.js
+              </h3>
+              <p>
+                Download dan install Node.js dari:
+                https://nodejs.org
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                2. Buat Akun GitHub
+              </h3>
+              <p>
+                Daftar di:
+                https://github.com
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                3. Upload Project ke GitHub
+              </h3>
+              <p>
+                Buat repository baru lalu upload semua file website NITHA.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                4. Login ke Vercel
+              </h3>
+              <p>
+                Buka:
+                https://vercel.com
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                5. Import Repository GitHub
+              </h3>
+              <p>
+                Klik “Add New Project” lalu pilih repository NITHA.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                6. Deploy Website
+              </h3>
+              <p>
+                Klik tombol Deploy dan tunggu proses selesai.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                7. Website Online
+              </h3>
+              <p>
+                Setelah deploy selesai, website NITHA akan mendapatkan link online otomatis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WhatsApp Button */}
+      <a
+        href="https://wa.me/6281234567890"
+        target="_blank"
+        className="fixed bottom-6 right-6 z-50 px-6 py-4 rounded-full bg-green-500 text-white font-bold shadow-2xl hover:scale-110 transition-transform duration-300"
+      >
+        WhatsApp
+      </a>
+
+      {/* Footer */}
+      <footer className="text-center py-10 text-gray-500 relative z-10">
+        <p>© 2026 NITHA • Modern Startup Experience ✨</p>
+      </footer>
+    </div>
+  );
+}
